@@ -1,0 +1,1332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Mining the Age of Intelligence — field notes by Nick V. on power, labor, access, and the systems shaping the intelligence age.">
+  <title>Mining the Age of Intelligence | Nick V.</title>
+  <style>
+    :root {
+      --ink: #10100f;
+      --ink-soft: #1a1a17;
+      --paper: #ece7dc;
+      --paper-deep: #d8d0c1;
+      --acid: #d9ff43;
+      --ember: #f05a3c;
+      --muted: #aaa79e;
+      --line: rgba(236, 231, 220, 0.28);
+      --display: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      --serif: Iowan Old Style, Baskerville, "Times New Roman", serif;
+      --mono: "IBM Plex Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--paper);
+      background: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.paper-mode {
+      --ink: #e8e2d7;
+      --ink-soft: #f4f0e7;
+      --paper: #171714;
+      --paper-deep: #2a2924;
+      --muted: #68665f;
+      --line: rgba(23, 23, 20, 0.24);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--acid);
+      outline-offset: 4px;
+    }
+
+    ::selection {
+      color: #10100f;
+      background: var(--acid);
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 14px;
+      color: #10100f;
+      background: var(--acid);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      transform: translateY(-180%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .frame {
+      width: min(1440px, calc(100% - 44px));
+      margin-inline: auto;
+    }
+
+    .topline {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 20;
+      height: 4px;
+      background: linear-gradient(90deg, var(--acid) 0 58%, var(--ember) 58% 73%, transparent 73%);
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 94px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+      width: max-content;
+      text-decoration: none;
+    }
+
+    .brand strong {
+      font-family: var(--display);
+      font-size: 1.05rem;
+      letter-spacing: -0.04em;
+    }
+
+    .brand span,
+    .edition,
+    .mode-toggle {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      color: var(--muted);
+    }
+
+    .edition {
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .header-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-link {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-underline-offset: 5px;
+      text-transform: uppercase;
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 40px;
+      padding: 0;
+      color: var(--paper);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .mode-toggle::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--acid);
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(217, 255, 67, 0.1);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.68fr);
+      min-height: calc(100svh - 94px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 720px;
+      padding: clamp(58px, 7vw, 100px) clamp(30px, 5vw, 78px) 48px 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .kicker,
+    .section-label,
+    .card-meta,
+    .signal-label,
+    .micro-note {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--acid);
+    }
+
+    .kicker::before {
+      content: "";
+      width: 52px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1 {
+      max-width: 1050px;
+      margin: 28px 0 40px;
+      font-family: var(--display);
+      font-size: clamp(4rem, 9.7vw, 9.6rem);
+      font-weight: 950;
+      letter-spacing: -0.075em;
+      line-height: 0.79;
+      text-transform: uppercase;
+    }
+
+    h1 .line {
+      display: block;
+    }
+
+    h1 .line:nth-child(2) {
+      margin-left: clamp(18px, 5vw, 78px);
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--paper);
+    }
+
+    h1 .line:nth-child(3) {
+      position: relative;
+      display: inline-block;
+    }
+
+    h1 .line:nth-child(3)::after {
+      content: "01";
+      position: absolute;
+      right: -42px;
+      bottom: 8px;
+      color: var(--ember);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0;
+      -webkit-text-stroke: 0;
+    }
+
+    .hero-footer {
+      display: grid;
+      grid-template-columns: minmax(240px, 0.7fr) minmax(220px, 1fr);
+      gap: clamp(30px, 6vw, 90px);
+      align-items: end;
+    }
+
+    .hero-deck {
+      max-width: 580px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.3vw, 2.25rem);
+      line-height: 1.13;
+    }
+
+    .hero-deck em {
+      color: var(--acid);
+      font-style: normal;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 20px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      border: 1px solid var(--paper);
+      transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+    }
+
+    .button:hover {
+      transform: translate(-3px, -3px);
+    }
+
+    .button-primary {
+      color: #10100f;
+      background: var(--acid);
+      border-color: var(--acid);
+      box-shadow: 5px 5px 0 var(--paper);
+    }
+
+    .button-secondary:hover {
+      color: #10100f;
+      background: var(--paper);
+    }
+
+    .hero-signal {
+      position: relative;
+      min-height: 720px;
+      overflow: hidden;
+      background:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 52px 52px;
+    }
+
+    .signal-map {
+      position: absolute;
+      inset: 8% -20% 9% -14%;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      animation: slow-turn 28s linear infinite;
+    }
+
+    .signal-map::before,
+    .signal-map::after {
+      content: "";
+      position: absolute;
+      inset: 13%;
+      border: 1px solid var(--line);
+      border-radius: inherit;
+    }
+
+    .signal-map::after {
+      inset: 31%;
+      border-color: var(--acid);
+      opacity: 0.62;
+    }
+
+    .signal-axis-x,
+    .signal-axis-y {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background: var(--line);
+      transform: translate(-50%, -50%);
+    }
+
+    .signal-axis-x {
+      width: 100%;
+      height: 1px;
+    }
+
+    .signal-axis-y {
+      width: 1px;
+      height: 100%;
+    }
+
+    .signal-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 17px;
+      height: 17px;
+      background: var(--ember);
+      border-radius: 50%;
+      box-shadow: 0 0 0 14px rgba(240, 90, 60, 0.14), 0 0 45px rgba(240, 90, 60, 0.55);
+      transform: translate(-50%, -50%);
+    }
+
+    .signal-label {
+      position: absolute;
+      padding: 8px 9px;
+      color: #10100f;
+      background: var(--paper);
+    }
+
+    .signal-label:nth-of-type(1) { top: 14%; left: 10%; }
+    .signal-label:nth-of-type(2) { top: 27%; right: 4%; background: var(--acid); }
+    .signal-label:nth-of-type(3) { bottom: 20%; left: 15%; }
+    .signal-label:nth-of-type(4) { right: 12%; bottom: 8%; background: var(--ember); color: #fff; }
+
+    .signal-caption {
+      position: absolute;
+      right: 28px;
+      bottom: 30px;
+      left: 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .marquee {
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: var(--acid);
+      color: #10100f;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 24s linear infinite;
+    }
+
+    .marquee span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      font-family: var(--display);
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .marquee span::after {
+      content: "✦";
+      margin: 0 24px;
+      font-size: 0.75rem;
+    }
+
+    .essays {
+      padding: clamp(84px, 11vw, 150px) 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.48fr 1.52fr;
+      gap: 42px;
+      align-items: end;
+      margin-bottom: 62px;
+    }
+
+    .section-label {
+      color: var(--acid);
+    }
+
+    .section-title {
+      max-width: 950px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(3rem, 7vw, 6.6rem);
+      font-weight: 400;
+      letter-spacing: -0.055em;
+      line-height: 0.92;
+    }
+
+    .essay-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .essay-card {
+      position: relative;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(28px, 4vw, 52px);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      transition: color 180ms ease, background 180ms ease;
+    }
+
+    .essay-card:hover {
+      color: #10100f;
+      background: var(--paper);
+    }
+
+    .essay-card.featured {
+      grid-row: span 2;
+      min-height: 640px;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(217, 255, 67, 0.2), transparent 0 22%),
+        transparent;
+    }
+
+    .essay-card.featured:hover {
+      background: var(--acid);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+    }
+
+    .essay-card:hover .card-meta {
+      color: #57574f;
+    }
+
+    .essay-number {
+      font-size: 4rem;
+      font-weight: 400;
+      letter-spacing: -0.07em;
+      line-height: 1;
+      opacity: 0.25;
+    }
+
+    .essay-card h3 {
+      max-width: 690px;
+      margin: 34px 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.4vw, 4.8rem);
+      font-weight: 400;
+      letter-spacing: -0.052em;
+      line-height: 0.95;
+    }
+
+    .essay-card:not(.featured) h3 {
+      font-size: clamp(1.75rem, 2.7vw, 3rem);
+    }
+
+    .essay-card p {
+      max-width: 640px;
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      line-height: 1.55;
+    }
+
+    .essay-card:hover p {
+      color: #35352f;
+    }
+
+    .card-arrow {
+      position: absolute;
+      right: clamp(24px, 3vw, 44px);
+      bottom: clamp(24px, 3vw, 44px);
+      font-size: 2rem;
+      transform: rotate(-45deg);
+      transition: transform 180ms ease;
+    }
+
+    .essay-card:hover .card-arrow {
+      transform: rotate(0deg);
+    }
+
+    .manifesto {
+      position: relative;
+      padding: clamp(90px, 14vw, 190px) 0;
+      color: #10100f;
+      background: var(--ember);
+    }
+
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 0.38fr 1.62fr;
+      gap: 40px;
+    }
+
+    .manifesto .section-label {
+      color: #10100f;
+    }
+
+    .manifesto blockquote {
+      max-width: 1120px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 7.2vw, 7rem);
+      letter-spacing: -0.06em;
+      line-height: 0.94;
+    }
+
+    .manifesto blockquote strong {
+      font-weight: 400;
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 10px;
+    }
+
+    .manifesto-foot {
+      display: grid;
+      grid-template-columns: 0.38fr 1fr 0.62fr;
+      gap: 40px;
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(16, 16, 15, 0.4);
+    }
+
+    .manifesto-foot p {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .manifesto-foot .micro-note {
+      color: rgba(16, 16, 15, 0.66);
+    }
+
+    .index-section {
+      display: grid;
+      grid-template-columns: 0.42fr 1.58fr;
+      min-height: 720px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .index-nav {
+      padding: clamp(60px, 8vw, 110px) clamp(24px, 4vw, 60px) clamp(60px, 8vw, 110px) max(0px, calc((100vw - min(1440px, calc(100vw - 44px))) / 2));
+      border-right: 1px solid var(--line);
+    }
+
+    .index-nav h2 {
+      margin: 18px 0 68px;
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 4vw, 4.6rem);
+      font-weight: 400;
+      letter-spacing: -0.05em;
+      line-height: 0.94;
+    }
+
+    .topic-list {
+      display: grid;
+      gap: 0;
+    }
+
+    .topic-button {
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      gap: 15px;
+      align-items: center;
+      min-height: 76px;
+      padding: 0;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-top: 1px solid var(--line);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .topic-button:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topic-button span:first-child,
+    .topic-button span:last-child {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+    }
+
+    .topic-button strong {
+      font-family: var(--display);
+      font-size: clamp(1.1rem, 1.7vw, 1.55rem);
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+    }
+
+    .topic-button.active,
+    .topic-button:hover {
+      color: var(--paper);
+    }
+
+    .topic-button.active span:last-child {
+      color: var(--acid);
+      transform: rotate(45deg);
+    }
+
+    .topic-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: clamp(60px, 8vw, 110px) max(22px, calc((100vw - min(1440px, calc(100vw - 44px))) / 2)) clamp(60px, 8vw, 110px) clamp(34px, 7vw, 110px);
+    }
+
+    .topic-panel::before {
+      content: attr(data-index);
+      position: absolute;
+      right: -0.06em;
+      bottom: -0.25em;
+      color: transparent;
+      font-family: var(--display);
+      font-size: clamp(14rem, 33vw, 32rem);
+      line-height: 1;
+      opacity: 0.16;
+      -webkit-text-stroke: 1px var(--paper);
+      pointer-events: none;
+    }
+
+    .topic-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+    }
+
+    .topic-copy .micro-note {
+      color: var(--acid);
+    }
+
+    .topic-copy h3 {
+      margin: 24px 0 36px;
+      font-family: var(--serif);
+      font-size: clamp(3.4rem, 7vw, 7rem);
+      font-weight: 400;
+      letter-spacing: -0.065em;
+      line-height: 0.88;
+    }
+
+    .topic-copy p {
+      max-width: 650px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1.08rem, 1.7vw, 1.38rem);
+      line-height: 1.55;
+    }
+
+    .topic-coordinate {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 42px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .subscribe {
+      padding: clamp(90px, 12vw, 160px) 0;
+    }
+
+    .subscribe-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(50px, 10vw, 150px);
+      align-items: end;
+    }
+
+    .subscribe h2 {
+      max-width: 850px;
+      margin: 18px 0 0;
+      font-family: var(--display);
+      font-size: clamp(3.5rem, 8vw, 8rem);
+      letter-spacing: -0.075em;
+      line-height: 0.82;
+      text-transform: uppercase;
+    }
+
+    .subscribe-form {
+      border-top: 1px solid var(--paper);
+    }
+
+    .subscribe-form label {
+      display: block;
+      margin: 22px 0 28px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 1.15rem;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      border-bottom: 1px solid var(--paper);
+    }
+
+    .input-row input {
+      min-width: 0;
+      padding: 18px 0;
+      color: var(--paper);
+      background: transparent;
+      border: 0;
+      outline: 0;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+
+    .input-row input::placeholder {
+      color: var(--muted);
+    }
+
+    .input-row button {
+      padding: 0 0 0 24px;
+      color: var(--acid);
+      background: transparent;
+      border: 0;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .form-status {
+      min-height: 24px;
+      margin: 18px 0 0;
+      color: var(--acid);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .site-footer {
+      padding: 34px 0 46px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 25px;
+      align-items: center;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer-grid strong {
+      color: var(--paper);
+      font-family: var(--display);
+      font-size: 0.82rem;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-grid a {
+      justify-self: end;
+      text-underline-offset: 4px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes slow-turn {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 980px) {
+      .site-header {
+        grid-template-columns: 1fr auto;
+      }
+
+      .edition {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        min-height: 700px;
+        padding-right: 0;
+        border-right: 0;
+      }
+
+      .hero-signal {
+        min-height: 480px;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-head,
+      .manifesto-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .essay-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .essay-card.featured {
+        grid-row: auto;
+        min-height: 520px;
+      }
+
+      .manifesto-foot {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .manifesto-foot .micro-note {
+        grid-column: 1 / -1;
+      }
+
+      .index-section {
+        grid-template-columns: 1fr;
+      }
+
+      .index-nav {
+        padding-left: 22px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .topic-panel {
+        min-height: 620px;
+        padding-right: 22px;
+      }
+
+      .subscribe-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .frame {
+        width: min(100% - 26px, 1440px);
+      }
+
+      .site-header {
+        min-height: 80px;
+      }
+
+      .brand span,
+      .header-link {
+        display: none;
+      }
+
+      .mode-toggle {
+        font-size: 0;
+      }
+
+      .mode-toggle::after {
+        content: "Mode";
+        font-size: 0.66rem;
+      }
+
+      .hero-copy {
+        min-height: 640px;
+        padding-top: 54px;
+      }
+
+      h1 {
+        font-size: clamp(3.4rem, 18vw, 5.8rem);
+      }
+
+      h1 .line:nth-child(2) {
+        margin-left: 12px;
+      }
+
+      h1 .line:nth-child(3)::after {
+        right: -25px;
+        bottom: 4px;
+      }
+
+      .hero-footer {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-signal {
+        min-height: 400px;
+      }
+
+      .signal-map {
+        inset: 9% -28% 8% -28%;
+      }
+
+      .signal-label:nth-of-type(2) {
+        right: 1%;
+      }
+
+      .section-head {
+        margin-bottom: 42px;
+      }
+
+      .essay-card,
+      .essay-card.featured {
+        min-height: 390px;
+      }
+
+      .card-arrow {
+        display: none;
+      }
+
+      .manifesto-foot {
+        grid-template-columns: 1fr;
+      }
+
+      .manifesto-foot .micro-note {
+        grid-column: auto;
+      }
+
+      .topic-panel {
+        min-height: 560px;
+      }
+
+      .subscribe h2 {
+        font-size: clamp(3.4rem, 18vw, 5.8rem);
+      }
+
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+
+      .input-row button {
+        justify-self: start;
+        padding: 10px 0 18px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid a {
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to the field notes</a>
+  <div class="topline" aria-hidden="true"></div>
+
+  <header class="site-header frame">
+    <a class="brand" href="#top" aria-label="Nick V. — home">
+      <strong>NICK V.</strong>
+      <span>Field notes</span>
+    </a>
+    <div class="edition">Vol. 01 / The Intelligence Age</div>
+    <div class="header-actions">
+      <a class="header-link" href="#essays">Index</a>
+      <button class="mode-toggle" type="button" aria-pressed="false" aria-label="Switch between night and paper reading modes">Paper mode</button>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero frame" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div>
+          <div class="kicker">Notes from the frontier</div>
+          <h1 id="hero-title">
+            <span class="line">Mining</span>
+            <span class="line">the age of</span>
+            <span class="line">intelligence</span>
+          </h1>
+        </div>
+
+        <div class="hero-footer">
+          <div class="hero-actions">
+            <a class="button button-primary" href="#essays">Enter the archive <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="https://www.linkedin.com/in/truestory/" target="_blank" rel="noreferrer">Follow on LinkedIn</a>
+          </div>
+          <p class="hero-deck">AI is not the whole debate. <em>Power, access, labor, and governance</em> are the systems underneath it.</p>
+        </div>
+      </div>
+
+      <aside class="hero-signal" aria-label="A visual map of the site's core subjects">
+        <div class="signal-map" aria-hidden="true">
+          <div class="signal-axis-x"></div>
+          <div class="signal-axis-y"></div>
+          <div class="signal-core"></div>
+        </div>
+        <span class="signal-label">Power / 01</span>
+        <span class="signal-label">Access / 02</span>
+        <span class="signal-label">Labor / 03</span>
+        <span class="signal-label">China / 04</span>
+        <div class="signal-caption">
+          <span>Signal map</span>
+          <span>Updating continuously</span>
+        </div>
+      </aside>
+    </section>
+
+    <div class="marquee" aria-label="Coverage areas">
+      <div class="marquee-track">
+        <span>Autonomy</span><span>Labor</span><span>China</span><span>Intelligence</span><span>Governance</span><span>Access</span>
+        <span>Autonomy</span><span>Labor</span><span>China</span><span>Intelligence</span><span>Governance</span><span>Access</span>
+      </div>
+    </div>
+
+    <section class="essays frame" id="essays" aria-labelledby="essays-title">
+      <div class="section-head reveal">
+        <div class="section-label">01 / Latest field notes</div>
+        <h2 class="section-title" id="essays-title">The argument beneath the headline.</h2>
+      </div>
+
+      <div class="essay-grid reveal">
+        <a class="essay-card featured" href="https://www.linkedin.com/in/truestory/recent-activity/all/" target="_blank" rel="noreferrer">
+          <div class="card-meta">
+            <span>Frontier governance</span>
+            <span>7 min read</span>
+          </div>
+          <div>
+            <div class="essay-number">01</div>
+            <h3>The frontier is a governance problem.</h3>
+            <p>Move past the familiar arguments about tools and theft. The sharper question is who controls the systems—and who is allowed to use them.</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="essay-card" href="https://www.linkedin.com/in/truestory/recent-activity/all/" target="_blank" rel="noreferrer">
+          <div class="card-meta">
+            <span>Labor</span>
+            <span>Field note 02</span>
+          </div>
+          <div>
+            <h3>When “essential” becomes a permission slip.</h3>
+            <p>What worker protection means when autonomous systems need fewer workers—and more gatekeepers.</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a class="essay-card" href="https://www.linkedin.com/in/truestory/recent-activity/all/" target="_blank" rel="noreferrer">
+          <div class="card-meta">
+            <span>Geopolitics</span>
+            <span>Field note 03</span>
+          </div>
+          <div>
+            <h3>“China exists” is not a slogan.</h3>
+            <p>It is a reminder that western moral choices now have an immediate industrial and strategic backdrop.</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="manifesto" aria-label="Editorial thesis">
+      <div class="frame">
+        <div class="manifesto-grid reveal">
+          <div class="section-label">02 / Working thesis</div>
+          <blockquote>The real question is not whether intelligence can be automated. It is <strong>who gets access</strong>—and under whose terms.</blockquote>
+        </div>
+        <div class="manifesto-foot reveal">
+          <span class="micro-note">Position / not prediction</span>
+          <p>These notes track the incentives, institutions, and quiet decisions shaping the next operating system for society.</p>
+          <p>Written from the uncomfortable middle: neither reflexively anti-AI nor impressed by inevitability.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="index-section" aria-labelledby="index-title">
+      <div class="index-nav">
+        <div class="section-label">03 / Idea index</div>
+        <h2 id="index-title">Three ways into the argument.</h2>
+        <div class="topic-list" role="tablist" aria-label="Explore the core themes">
+          <button class="topic-button active" type="button" role="tab" aria-selected="true" data-topic="power">
+            <span>01</span><strong>Power</strong><span>＋</span>
+          </button>
+          <button class="topic-button" type="button" role="tab" aria-selected="false" data-topic="labor">
+            <span>02</span><strong>Labor</strong><span>＋</span>
+          </button>
+          <button class="topic-button" type="button" role="tab" aria-selected="false" data-topic="access">
+            <span>03</span><strong>Access</strong><span>＋</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="topic-panel" data-index="01" aria-live="polite">
+        <div class="topic-copy">
+          <div class="micro-note" id="topic-kicker">Control systems</div>
+          <h3 id="topic-title">Intelligence follows infrastructure.</h3>
+          <p id="topic-description">The future belongs less to whoever has the cleverest model than to whoever controls the compute, energy, distribution, and permission layers around it.</p>
+        </div>
+        <div class="topic-coordinate">
+          <span id="topic-coordinate">40.7128° N / 74.0060° W</span>
+          <span>Field index / live</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="subscribe frame" aria-labelledby="subscribe-title">
+      <div class="subscribe-grid reveal">
+        <div>
+          <div class="section-label">04 / Open channel</div>
+          <h2 id="subscribe-title">Keep one eye on the frontier.</h2>
+        </div>
+        <form class="subscribe-form" id="subscribe-form">
+          <label for="email">Occasional field notes. No daily content machine. No borrowed certainty.</label>
+          <div class="input-row">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="YOUR EMAIL ADDRESS" required>
+            <button type="submit">Join the dispatch →</button>
+          </div>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid frame">
+      <strong>Nick V.</strong>
+      <span>Mining the Age of Intelligence / 2026</span>
+      <a href="https://www.linkedin.com/in/truestory/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    const body = document.body;
+    const modeToggle = document.querySelector('.mode-toggle');
+    const topLine = document.querySelector('.topline');
+    const topicPanel = document.querySelector('.topic-panel');
+    const topicButtons = [...document.querySelectorAll('.topic-button')];
+    const topicTitle = document.querySelector('#topic-title');
+    const topicKicker = document.querySelector('#topic-kicker');
+    const topicDescription = document.querySelector('#topic-description');
+    const topicCoordinate = document.querySelector('#topic-coordinate');
+
+    const topics = {
+      power: {
+        index: '01',
+        kicker: 'Control systems',
+        title: 'Intelligence follows infrastructure.',
+        description: 'The future belongs less to whoever has the cleverest model than to whoever controls the compute, energy, distribution, and permission layers around it.',
+        coordinate: '40.7128° N / 74.0060° W'
+      },
+      labor: {
+        index: '02',
+        kicker: 'The human layer',
+        title: 'Productivity changes who counts.',
+        description: 'Every efficiency story contains a labor story. The hard part is tracing who gains leverage, who loses agency, and who gets renamed “essential” after the map changes.',
+        coordinate: '42.3314° N / 83.0458° W'
+      },
+      access: {
+        index: '03',
+        kicker: 'Permission structures',
+        title: 'Access is the quiet constitution.',
+        description: 'The rules that decide who may use intelligence—and for what—will shape markets, speech, education, and mobility long before most people notice the rules exist.',
+        coordinate: '37.7749° N / 122.4194° W'
+      }
+    };
+
+    const savedMode = localStorage.getItem('nick-reading-mode');
+    if (savedMode === 'paper') {
+      body.classList.add('paper-mode');
+      modeToggle.setAttribute('aria-pressed', 'true');
+      modeToggle.textContent = 'Night mode';
+    }
+
+    modeToggle.addEventListener('click', () => {
+      const isPaper = body.classList.toggle('paper-mode');
+      modeToggle.setAttribute('aria-pressed', String(isPaper));
+      modeToggle.textContent = isPaper ? 'Night mode' : 'Paper mode';
+      localStorage.setItem('nick-reading-mode', isPaper ? 'paper' : 'night');
+    });
+
+    topicButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const topic = topics[button.dataset.topic];
+        topicButtons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-selected', String(active));
+        });
+        topicPanel.dataset.index = topic.index;
+        topicKicker.textContent = topic.kicker;
+        topicTitle.textContent = topic.title;
+        topicDescription.textContent = topic.description;
+        topicCoordinate.textContent = topic.coordinate;
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.13 });
+
+    document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+
+    window.addEventListener('scroll', () => {
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = distance > 0 ? window.scrollY / distance : 0;
+      topLine.style.transform = `scaleX(${Math.min(1, Math.max(0, progress))})`;
+    }, { passive: true });
+
+    document.querySelector('#subscribe-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const email = new FormData(event.currentTarget).get('email');
+      document.querySelector('#form-status').textContent = email
+        ? 'Demo confirmed — the dispatch channel is ready to connect.'
+        : '';
+      event.currentTarget.reset();
+    });
+  </script>
+</body>
+</html>
